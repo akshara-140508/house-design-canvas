@@ -1325,15 +1325,12 @@ function loadDesign(id) {
 
     if(!selectedDesign) return;
 
-    house = JSON.parse(JSON.stringify(selectedDesign));
-
-    if(!Array.isArray(house.rooms)) house.rooms = [];
-
-    if(!house.rooms.length) {
+    if(!Array.isArray(selectedDesign.rooms)||!selectedDesign.rooms.length) {
         showMessage("This project has no rooms.");
         return;
     }
 
+    house = JSON.parse(JSON.stringify(selectedDesign));
     house.rooms.forEach(function(room) {
         if(!Array.isArray(room.objects)) room.objects = [];
     });
@@ -1409,6 +1406,7 @@ function duplicateDesign(id) {
 
     updateDashboard();
     updateProjects();
+    renderSidebarProjects();
 }
 
 /* RENAME PROJECT - EXISTING NAME MODAL */
@@ -2384,6 +2382,7 @@ function renderSidebarProjects() {
         overview.onclick=function(){
             if(house.id!==project.id)loadDesign(project.id);
             showHousePlanner();
+            document.getElementById("sidebar").classList.remove("mobile-open");
         };
 
         var remove=document.createElement("button");
