@@ -199,7 +199,7 @@ function createNewHouse() {
     openNameModal(
         "Create Your House",
         "Choose a name for your new house project.",
-        "My Dream House",
+        "",
         function(name) {
 
             // Save the existing project before creating another
@@ -305,7 +305,7 @@ function addHouseRoom() {
     }
     document.getElementById("room-modal-title").textContent = "Add a Room";
     document.getElementById("room-modal-description").textContent = "Enter the name and dimensions of your new room.";
-    document.getElementById("new-room-name").value = "Bedroom";
+    document.getElementById("new-room-name").value = "";
     document.getElementById("new-room-width").value = 12;
     document.getElementById("new-room-height").value = 12;
     document.getElementById("room-modal-error").textContent = "";
@@ -1347,28 +1347,53 @@ function loadDesign(id) {
 
 
 /* DELETE PROJECT - CUSTOM CONFIRMATION */
-
 function deleteDesign(id) {
     var design = savedDesigns.find(function(item){return item.id===id;});
-    if(!design) return;
+
+    if(!design && (!house || house.id!==id)) return;
+
+    var projectName = design ? design.name : house.name;
 
     openCustomDialog(
         "Delete Project?",
-        "Are you sure you want to delete "+design.name+"? This action cannot be undone.",
+        "Are you sure you want to delete "+projectName+"? All rooms and furniture in this project will also be deleted. This action cannot be undone.",
         [],
         function() {
-            savedDesigns = savedDesigns.filter(function(item){return item.id!==id;});
+            savedDesigns = savedDesigns.filter(function(item){
+                return item.id!==id;
+            });
 
             if(!persistDesigns()) return;
 
+            if(house && house.id===id) {
+                house = {id:null,name:"My House",rooms:[]};
+                activeRoomId = null;
+                objects = [];
+                selectedId = null;
+                undoStack = [];
+                redoStack = [];
+
+                clearTimeout(autoSaveTimer);
+
+                try {
+                    var draft = readStorage("homeDesignDraft",null);
+                    if(draft && draft.id===id) {
+                        localStorage.removeItem("homeDesignDraft");
+                    }
+                } catch(error) {}
+
+                showDashboard();
+            }
+
             updateDashboard();
             updateProjects();
-            showMessage("Project deleted.");
+            renderSidebarProjects();
+
+            showMessage("Project deleted successfully.");
         },
         "Delete Project"
     );
 }
-
 function duplicateDesign(id) {
     var design = savedDesigns.find(function(item){return item.id===id;});
     if(!design) return;
@@ -2350,9 +2375,9 @@ function renderSidebarProjects() {
         name.className="sidebar-project-name";
         name.textContent=project.name;
         open.append(arrow,name);
-
         var actions=document.createElement("div");
         actions.className="sidebar-project-actions";
+
         var overview=document.createElement("button");
         overview.textContent="↗";
         overview.title="Open house overview";
@@ -2360,7 +2385,18 @@ function renderSidebarProjects() {
             if(house.id!==project.id)loadDesign(project.id);
             showHousePlanner();
         };
-        actions.appendChild(overview);
+
+        var remove=document.createElement("button");
+        remove.textContent="×";
+        remove.title="Delete project";
+        remove.className="sidebar-project-delete";
+
+        remove.onclick=function(event){
+            event.stopPropagation();
+            deleteDesign(project.id);
+        };
+
+        actions.append(overview,remove);
         head.append(open,actions);
 
         var rooms=document.createElement("div");

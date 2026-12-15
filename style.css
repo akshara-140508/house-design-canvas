@@ -276,3 +276,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,.design-canvas:foc
 .sidebar-collapse{width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;transition:transform .25s ease,background .2s ease}
 .sidebar-collapse:hover{background:var(--accent);color:white}
 #sidebar.collapsed .sidebar-collapse{transform:rotate(180deg)}
+.sidebar-project-actions{display:flex;align-items:center;gap:5px}
+.sidebar-project-delete{width:27px;height:27px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.sidebar-project-delete:hover{background:#a94b4b;color:white;border-color:#a94b4b}
