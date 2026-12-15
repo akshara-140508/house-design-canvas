@@ -226,3 +226,53 @@ button:focus-visible,input:focus-visible,select:focus-visible,.design-canvas:foc
 .room-list-card button{margin-top:5px}
 @media(max-width:900px){.sidebar{width:220px;min-width:220px}.editor-layout{grid-template-columns:155px minmax(250px,1fr)}}
 @media(max-width:700px){.sidebar{position:fixed;z-index:1000;left:0;top:0;height:100vh;min-height:100vh;width:260px;min-width:260px;transform:translateX(-100%);transition:transform .25s}.sidebar.mobile-open{transform:translateX(0)}.sidebar.collapsed{width:260px;min-width:260px}.sidebar.collapsed .brand-name,.sidebar.collapsed .brand-name span,.sidebar.collapsed .side-label,.sidebar.collapsed .sidebar-footer-text,.sidebar.collapsed .sidebar-section-heading,.sidebar.collapsed .sidebar-project-area{display:block}.sidebar.collapsed .sidebar-project-area{display:block}.sidebar.collapsed .sidebar-section-heading{display:flex}.sidebar.collapsed .nav-button{justify-content:flex-start;font-size:13px;padding:13px 14px}.sidebar.collapsed .nav-icon{font-size:16px}.sidebar-collapse{display:none}.mobile-sidebar-toggle{display:block}.main-area{width:100%;padding:18px 13px}.topbar{gap:10px}.topbar-actions{gap:6px}.workspace-heading{align-items:flex-start;flex-direction:column}.heading-actions{width:100%}.heading-actions button{flex:1}.editor-layout{grid-template-columns:1fr}}
+/* ROOM DESIGN SUGGESTIONS */
+.suggestions-panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin:14px 0}
+.suggestions-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.suggestions-heading h3{font-size:15px;margin:0 0 4px;color:var(--text)}
+.suggestions-heading p{font-size:12px;color:var(--muted);margin:0}
+#suggestion-room-size{font-size:11px;color:var(--muted);white-space:nowrap}
+.suggestion-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.suggestion-card{border:1px solid var(--border);border-radius:10px;padding:13px;background:var(--surface);min-width:0}
+.suggestion-card h4{font-size:13px;color:var(--text);margin:0 0 6px}
+.suggestion-card p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 11px}
+.suggestion-card button{width:100%;padding:9px;border:0;border-radius:7px;background:var(--accent);color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.suggestion-card button:hover{opacity:.85}
+.suggestion-empty{font-size:12px;color:var(--muted);padding:10px 0}
+@media(max-width:900px){.suggestion-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.suggestion-list{grid-template-columns:1fr}.suggestions-heading{align-items:flex-start;flex-direction:column}}
+/* ===== EXPANDED FURNITURE DETAILS ===== */
+.design-object{position:absolute;overflow:hidden;box-sizing:border-box;border:1px solid rgba(55,65,70,.35);border-radius:5px;box-shadow:0 2px 4px rgba(30,40,45,.12)}
+.design-object::before,.design-object::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
+.design-object.sofa,.design-object.sectional,.design-object.loveseat,.design-object.armchair,.design-object.recliner{border:3px solid #87999f;border-radius:9px;background:linear-gradient(145deg,#d5dfe1,var(--object-colour))}
+.design-object.sofa::before,.design-object.sectional::before,.design-object.loveseat::before,.design-object.armchair::before,.design-object.recliner::before{inset:12% 10%;border:2px solid rgba(70,90,98,.35);border-radius:7px;background:rgba(255,255,255,.12)}
+.design-object.bed,.design-object.singlebed,.design-object.doublebed,.design-object.kingbed{border:3px solid #9daeb3;border-radius:5px;background:linear-gradient(135deg,#e8eeee,var(--object-colour))}
+.design-object.bed::before,.design-object.singlebed::before,.design-object.doublebed::before,.design-object.kingbed::before{left:5%;right:5%;top:8%;height:25%;border-radius:5px;background:#f7f8f6;border:1px solid #c3ced0}
+.design-object.wardrobe::before,.design-object.dresser::before,.design-object.cabinet::before,.design-object.storagecabinet::before,.design-object.basecabinet::before,.design-object.wallcabinet::before{inset:8%;border:1px solid rgba(80,65,48,.35);border-radius:3px;background:linear-gradient(90deg,transparent 48%,rgba(80,65,48,.28) 49%,rgba(80,65,48,.28) 51%,transparent 52%)}
+.design-object.table::before,.design-object.dining::before,.design-object.endtable::before,.design-object.bistrotable::before,.design-object.island::before{inset:12%;border:2px solid rgba(105,75,45,.35);border-radius:4px}
+.design-object.chair::before,.design-object.officechair::before,.design-object.outdoorchair::before,.design-object.stool::before{inset:12%;border:2px solid rgba(80,75,65,.35);border-radius:5px}
+.design-object.fridge::before,.design-object.washingmachine::before,.design-object.dryer::before,.design-object.dishwasher::before{inset:7%;border:1px solid #aab5b9;border-radius:4px;background:linear-gradient(135deg,rgba(255,255,255,.55),transparent)}
+.design-object.washingmachine::after,.design-object.dryer::after{width:48%;height:48%;left:26%;top:28%;border:3px solid #9ba9ad;border-radius:50%;background:radial-gradient(circle,#dce5e7 40%,#aebdc2 43%,#eef1f1 65%)}
+.design-object.sink::before,.design-object.washbasin::before{inset:15%;border:3px solid #9daeb3;border-radius:45%;background:linear-gradient(145deg,#f7fbfc,#c5d9de)}
+.design-object.stove::before{inset:12%;background:radial-gradient(circle at 25% 25%,#424c50 0 12%,transparent 14%),radial-gradient(circle at 75% 25%,#424c50 0 12%,transparent 14%),radial-gradient(circle at 25% 75%,#424c50 0 12%,transparent 14%),radial-gradient(circle at 75% 75%,#424c50 0 12%,transparent 14%)}
+.design-object.toilet::before{width:65%;height:65%;left:17%;top:28%;border:2px solid #b5c1c4;border-radius:45%;background:#f8fafa}
+.design-object.bathtub::before{inset:10%;border:3px solid #aebfc3;border-radius:18px;background:linear-gradient(135deg,#f8fbfc,#d1e1e4)}
+.design-object.shower::before{inset:8%;border:2px solid #91aeb5;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(120,160,170,.18) 10px 11px)}
+.design-object.tv::before,.design-object.tvconsole::before,.design-object.computer::before{inset:8%;border:3px solid #52616a;border-radius:4px;background:linear-gradient(135deg,#26383f,#71848a)}
+.design-object.bookshelf::before{inset:8%;background:repeating-linear-gradient(to bottom,transparent 0 23%,rgba(85,65,45,.4) 24% 27%);border:1px solid rgba(85,65,45,.35)}
+.design-object.rug{border:2px dashed rgba(120,105,85,.45);border-radius:9px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 5px,transparent 5px 10px)}
+.design-object.plant::before,.design-object.planter::before{inset:18%;border:2px solid #77977a;border-radius:50%;background:radial-gradient(circle,#739879 0 20%,#a9c4a8 22% 48%,#638d6b 50% 70%,transparent 72%)}
+.design-object.floorlamp::before,.design-object.lamp::before,.design-object.ceilinglamp::before{width:38%;height:38%;left:31%;top:25%;border-radius:50%;background:#f5e6ae;border:2px solid #c6ad72}
+.design-object.mirror::before{inset:8%;border:3px solid #879da3;border-radius:5px;background:linear-gradient(135deg,#f5fbfc,#c4d9df)}
+.design-object.bench::before,.design-object.shoerack::before,.design-object.filingcabinet::before,.design-object.sideboard::before{inset:10%;border:1px solid rgba(80,65,48,.35);background:repeating-linear-gradient(to bottom,transparent 0 30%,rgba(80,65,48,.25) 31% 34%)}
+.design-object.selected{outline:2px solid var(--accent);outline-offset:2px}
+.design-object .object-label{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:3px;box-sizing:border-box;font-size:10px;line-height:1.1;text-align:center;color:#263238;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(255,255,255,.55)}
+.suggestion-item-count{font-size:10px;color:var(--muted);margin-top:-5px;margin-bottom:10px}
+.library-section{margin-bottom:7px}
+.library-heading{width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border:0;border-radius:7px;background:var(--surface);color:var(--text);font-size:12px;font-weight:700;text-align:left;cursor:pointer}
+.library-heading:hover,.library-heading.active{background:var(--border)}
+.library-arrow{font-size:14px;transition:transform .2s}
+.library-items{padding:7px 0 3px}
+.sidebar-collapse{width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;transition:transform .25s ease,background .2s ease}
+.sidebar-collapse:hover{background:var(--accent);color:white}
+#sidebar.collapsed .sidebar-collapse{transform:rotate(180deg)}

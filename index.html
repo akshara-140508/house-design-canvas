@@ -19,7 +19,9 @@
     <div class="brand">
         <span class="brand-mark">H</span>
         <div class="brand-name">HOUSE<span>DESIGN STUDIO</span></div>
-        <button class="sidebar-collapse" onclick="toggleSidebar()" title="Collapse sidebar">‹</button>
+        <button class="sidebar-collapse" id="sidebar-toggle-icon" onclick="toggleSidebar()" title="Collapse sidebar">
+            &#10094;
+        </button>
     </div>
 
     <button class="nav-button active" onclick="showDashboard()"><span class="nav-icon">⌂</span><span class="nav-text">Dashboard</span></button>
@@ -162,6 +164,17 @@
             <div class="canvas-top">
                 <span id="active-tool-label">Select a tool to begin</span>
                 <span id="measurement-label">Room: 20 × 15 ft</span>
+            </div>
+
+            <div class="suggestions-panel">
+                <div class="suggestions-heading">
+                    <div>
+                        <h3>Room Design Suggestions</h3>
+                        <p>Design ideas based on your room purpose and dimensions.</p>
+                    </div>
+                    <span id="suggestion-room-size"></span>
+                </div>
+                <div id="room-suggestions" class="suggestion-list"></div>
             </div>
             <div class="canvas-scroll">
                 <div id="design-canvas" class="design-canvas" tabindex="0" role="application" aria-label="Room design canvas">

@@ -26,29 +26,105 @@ var currentFloorColour = "#e8e5dc";
 var autoSaveTimer = null;
 var customDialogCallback = null;
 
-var toolDetails = {
-    wall:{name:"Wall",width:160,height:14,colour:"#52616a",type:"wall"},
-    room:{name:"Room Area",width:220,height:160,colour:"#ffffff",type:"room"},
-    door:{name:"Door",width:65,height:14,colour:"#c6a77d",type:"door"},
-    window:{name:"Window",width:85,height:14,colour:"#b9d7e2",type:"window"},
-    stairs:{name:"Stairs",width:75,height:110,colour:"#d7d0c3",type:"stairs"},
-    sofa:{name:"Sofa",width:140,height:75,colour:"#aebdc2",type:"sofa"},
-    armchair:{name:"Armchair",width:65,height:65,colour:"#aebdc2",type:"armchair"},
-    tv:{name:"TV Unit",width:120,height:35,colour:"#667780",type:"tv"},
-    table:{name:"Coffee Table",width:85,height:60,colour:"#c4ad8e",type:"table"},
-    bed:{name:"Bed",width:110,height:145,colour:"#cbd8dc",type:"bed"},
-    wardrobe:{name:"Wardrobe",width:100,height:45,colour:"#c8b69f",type:"wardrobe"},
-    bedside:{name:"Bedside Table",width:45,height:45,colour:"#c9b69d",type:"bedside"},
-    cabinet:{name:"Cabinet",width:100,height:45,colour:"#c8b69f",type:"cabinet"},
-    fridge:{name:"Fridge",width:55,height:65,colour:"#d9e0e2",type:"fridge"},
-    sink:{name:"Sink",width:65,height:55,colour:"#d9e2e4",type:"sink"},
-    dining:{name:"Dining Table",width:120,height:75,colour:"#c4ad8e",type:"dining"},
-    chair:{name:"Chair",width:45,height:45,colour:"#c9b69d",type:"chair"},
-    lamp:{name:"Lamp",width:42,height:42,colour:"#e7d9aa",type:"lamp"},
-    plant:{name:"Plant",width:48,height:48,colour:"#b5cbb4",type:"plant"},
-    rug:{name:"Rug",width:130,height:90,colour:"#d8d0c2",type:"rug"}
-};
 
+/* ===== FURNITURE DIMENSION HELPER ===== */
+
+function furniture(name,widthFt,heightFt,colour,type){
+    return {
+        name:name,
+        width:Math.round(widthFt*SCALE*0.65),
+        height:Math.round(heightFt*SCALE*0.65),
+        colour:colour,
+        type:type
+    };
+}
+
+/* ===== COMPLETE TOOL DETAILS ===== */
+
+var toolDetails={
+
+    /* STRUCTURE */
+    wall:{name:"Wall",width:180,height:12,colour:"#52616a",type:"wall"},
+    room:{name:"Room",width:180,height:135,colour:"#ffffff55",type:"room"},
+    door:{name:"Door",width:36,height:8,colour:"#c6a77d",type:"door"},
+    window:{name:"Window",width:48,height:8,colour:"#b9d7e2",type:"window"},
+    stairs:{name:"Stairs",width:90,height:45,colour:"#c5c9c5",type:"stairs"},
+
+    /* LIVING ROOM */
+    sofa:furniture("Sofa",6,3,"#aebdc2","sofa"),
+    sectional:furniture("Sectional Sofa",8,5,"#aebdc2","sectional"),
+    loveseat:furniture("Two-Seater Sofa",5,3,"#aebdc2","loveseat"),
+    armchair:furniture("Armchair",2.8,2.8,"#b8c3bd","armchair"),
+    recliner:furniture("Recliner",3,3.2,"#aebdc2","recliner"),
+    tv:furniture("TV",3.5,0.35,"#65777b","tv"),
+    tvconsole:furniture("TV Console",4.5,1.3,"#b49b7c","tvconsole"),
+    table:furniture("Coffee Table",3,1.8,"#b99c79","table"),
+    endtable:furniture("End Table",1.5,1.5,"#b99c79","endtable"),
+    bookshelf:furniture("Bookshelf",2.5,1.2,"#b49b7c","bookshelf"),
+    floorlamp:furniture("Floor Lamp",1,1,"#d6c59c","floorlamp"),
+    lamp:furniture("Table Lamp",0.8,0.8,"#d6c59c","lamp"),
+    plant:furniture("Indoor Plant",1.2,1.2,"#91a98e","plant"),
+    rug:furniture("Area Rug",5,4,"#c9c1b3","rug"),
+
+    /* BEDROOM */
+    bed:furniture("Double Bed",5,6.5,"#d7dcd8","bed"),
+    singlebed:furniture("Single Bed",3,6.5,"#d7dcd8","singlebed"),
+    doublebed:furniture("Double Bed",5,6.5,"#d7dcd8","doublebed"),
+    kingbed:furniture("King Bed",6.3,6.7,"#d7dcd8","kingbed"),
+    wardrobe:furniture("Wardrobe",4,2,"#c4ad91","wardrobe"),
+    bedside:furniture("Bedside Table",1.5,1.3,"#c2ad91","bedside"),
+    dresser:furniture("Dresser",3,1.5,"#c4ad91","dresser"),
+    mirror:furniture("Mirror",1.5,0.3,"#c4d9df","mirror"),
+    desk:furniture("Study Desk",3.5,2,"#b99c79","desk"),
+    laundrybasket:furniture("Laundry Basket",1.2,1.2,"#c4c9c4","laundrybasket"),
+
+    /* KITCHEN */
+    cabinet:furniture("Kitchen Cabinet",2.5,1.5,"#c4ad91","cabinet"),
+    basecabinet:furniture("Base Cabinet",2.5,1.8,"#c4ad91","basecabinet"),
+    wallcabinet:furniture("Wall Cabinet",2.5,1,"#c4ad91","wallcabinet"),
+    countertop:furniture("Countertop",4,2,"#c5c5bd","countertop"),
+    sink:furniture("Kitchen Sink",2,1.5,"#dce4e2","sink"),
+    stove:furniture("Cooking Stove",2,2,"#9ca7a7","stove"),
+    fridge:furniture("Refrigerator",2.5,2.5,"#e5e8e7","fridge"),
+    microwave:furniture("Microwave",1.5,1.2,"#aeb8b9","microwave"),
+    dishwasher:furniture("Dishwasher",2,2,"#dce1df","dishwasher"),
+    island:furniture("Kitchen Island",4,2.5,"#c4ad91","island"),
+    pantry:furniture("Pantry Cabinet",2,1.5,"#c4ad91","pantry"),
+
+    /* DINING ROOM */
+    dining:furniture("Dining Table",4,3,"#b99c79","dining"),
+    chair:furniture("Dining Chair",1.5,1.5,"#c2ad91","chair"),
+    bench:furniture("Dining Bench",3,1.3,"#b99c79","bench"),
+    sideboard:furniture("Sideboard",4,1.5,"#b49b7c","sideboard"),
+    stool:furniture("Kitchen Stool",1.2,1.2,"#b99c79","stool"),
+
+    /* BATHROOM */
+    toilet:furniture("Toilet",1.5,2.5,"#f0f3f2","toilet"),
+    washbasin:furniture("Wash Basin",2,1.5,"#dce4e2","washbasin"),
+    bathroomcabinet:furniture("Bathroom Cabinet",2,1.2,"#c4c9c4","bathroomcabinet"),
+    bathtub:furniture("Bathtub",5,2.5,"#dce8e9","bathtub"),
+    shower:furniture("Shower Area",3,3,"#c5dce0","shower"),
+    towelrack:furniture("Towel Rack",2,0.4,"#aab5b9","towelrack"),
+
+    /* OFFICE */
+    officechair:furniture("Office Chair",2,2,"#aebdc2","officechair"),
+    filingcabinet:furniture("Filing Cabinet",1.5,1.5,"#aeb8b9","filingcabinet"),
+    computer:furniture("Computer",1.5,1,"#65777b","computer"),
+
+    /* UTILITY ROOM */
+    washingmachine:furniture("Washing Machine",2,2.2,"#dce1df","washingmachine"),
+    dryer:furniture("Clothes Dryer",2,2.2,"#dce1df","dryer"),
+    storagecabinet:furniture("Storage Cabinet",2.5,1.5,"#c4ad91","storagecabinet"),
+
+    /* SHOE STORAGE */
+    shoerack:furniture("Shoe Rack",2.5,1,"#b49b7c","shoerack"),
+
+    /* BALCONY */
+    bistrotable:furniture("Bistro Table",2,2,"#b99c79","bistrotable"),
+    outdoorchair:furniture("Outdoor Chair",1.8,1.8,"#aebdc2","outdoorchair"),
+    planter:furniture("Planter",1.5,1.5,"#91a98e","planter")
+
+};
 function readStorage(key,fallback) {
     try { return JSON.parse(localStorage.getItem(key)) || fallback; }
     catch(error) { return fallback; }
@@ -297,7 +373,7 @@ function renderHousePlan() {
         block.style.height=room.height*PREVIEW_SCALE+"px";
         block.innerHTML="<strong></strong><span></span>";
         block.querySelector("strong").textContent=room.name;
-        block.querySelector("span").textContent=room.width+" × "+room.height+" ft";
+        block.querySelector("span").textContent = formatRoomSize(room.width,room.height);
         block.onclick=function(){openRoom(room.id);};
         plan.appendChild(block);
 
@@ -305,7 +381,7 @@ function renderHousePlan() {
         card.className="room-list-card";
         card.innerHTML="<h4></h4><p></p><span>Open Room →</span>";
         card.querySelector("h4").textContent=room.name;
-        card.querySelector("p").textContent=room.width+" × "+room.height+" ft · "+room.objects.length+" objects";
+        card.querySelector("p").textContent = formatRoomSize(room.width,room.height)+" · "+room.objects.length+" objects";
         card.onclick=function(){openRoom(room.id);};
         list.appendChild(card);
     });
@@ -325,6 +401,7 @@ function renameRoom(id) {
         }
         renderHousePlan();
         renderSidebarProjects();
+        renderRoomSuggestions();
         scheduleAutoSave();
         showMessage("Room renamed.");
     });
@@ -395,41 +472,69 @@ function openRoom(id) {
     canvas.style.marginBottom = "0";
     canvas.style.borderColor = room.wallColour;
     canvas.style.backgroundColor = room.floorColour;
-
-    document.getElementById("measurement-label").textContent = "Room: "+room.width+" × "+room.height+" ft";
+    document.getElementById("measurement-label").textContent = "Room: "+formatRoomSize(room.width,room.height);
     document.getElementById("active-tool-label").textContent = "Select a tool to begin";
     renderObjects();
     updateSelectedPanel();
+    renderRoomSuggestions();
     renderSidebarProjects();
 }
-
 function buildLibrary() {
     var library = document.getElementById("tool-library");
     library.innerHTML = "";
 
     var groups = {
         "STRUCTURE":["wall","room","door","window","stairs"],
-        "LIVING ROOM":["sofa","armchair","tv","table"],
-        "BEDROOM":["bed","wardrobe","bedside"],
-        "KITCHEN & DINING":["cabinet","fridge","sink","dining","chair"],
-        "OTHER":["lamp","plant","rug"]
+        "LIVING ROOM":["sofa","sectional","loveseat","armchair","recliner","tv","tvconsole","table","endtable","bookshelf","floorlamp"],
+        "BEDROOM":["bed","singlebed","doublebed","kingbed","wardrobe","bedside","dresser","mirror","desk","laundrybasket"],
+        "KITCHEN":["cabinet","basecabinet","wallcabinet","countertop","sink","stove","fridge","microwave","dishwasher","island","pantry"],
+        "DINING ROOM":["dining","chair","bench","sideboard","stool"],
+        "BATHROOM":["toilet","washbasin","bathroomcabinet","bathtub","shower","towelrack"],
+        "OFFICE & STUDY":["desk","officechair","computer","filingcabinet"],
+        "UTILITY ROOM":["washingmachine","dryer","storagecabinet","laundrybasket"],
+        "SHOE STORAGE":["shoerack"],
+        "BALCONY":["bistrotable","outdoorchair","planter"],
+        "DECORATION":["lamp","plant","rug"]
     };
 
-    Object.keys(groups).forEach(function(group){
-        var heading = document.createElement("p");
-        heading.className = "panel-label";
-        heading.textContent = group;
-        library.appendChild(heading);
+    Object.keys(groups).forEach(function(group,index) {
+        var section = document.createElement("div");
+        section.className = "library-section";
 
-        groups[group].forEach(function(key){
+        var heading = document.createElement("button");
+        heading.className = "library-heading";
+        heading.innerHTML = "<span>"+group+"</span><span class='library-arrow'>&#9662;</span>";
+
+        var content = document.createElement("div");
+        content.className = "library-items";
+        content.style.display = "none";
+
+        heading.onclick = function() {
+            var isOpen = content.style.display === "block";
+            content.style.display = isOpen ? "none" : "block";
+            heading.querySelector(".library-arrow").innerHTML = isOpen ? "&#9662;" : "&#9652;";
+            heading.classList.toggle("active",!isOpen);
+        };
+
+        groups[group].forEach(function(key) {
+            var details = toolDetails[key];
+            if(!details) return;
+
             var button = document.createElement("button");
             button.className = "tool-button";
             button.dataset.tool = key;
             button.innerHTML = "<span>▦</span>";
-            button.appendChild(document.createTextNode(toolDetails[key].name));
-            button.onclick = function(){setTool(key);};
-            library.appendChild(button);
+            button.appendChild(document.createTextNode(details.name));
+            button.onclick = function() {
+                setTool(key);
+            };
+
+            content.appendChild(button);
         });
+
+        section.appendChild(heading);
+        section.appendChild(content);
+        library.appendChild(section);
     });
 }
 
@@ -744,6 +849,17 @@ function moveLayer(id,position) {
     showMessage(position==="front"?"Layer brought to front.":"Layer sent to back.");
 }
 
+function formatFeetInches(value) {
+    var totalInches = Math.round(Number(value)*12);
+    var feet = Math.floor(totalInches/12);
+    var inches = totalInches%12;
+    return feet+"' "+inches+'"';
+}
+
+function formatRoomSize(width,height) {
+    return formatFeetInches(width)+" × "+formatFeetInches(height);
+}
+
 function updateSelectedPanel() {
     var obj = findSelectedObject();
 
@@ -756,9 +872,10 @@ function updateSelectedPanel() {
     document.getElementById("object-material").value = obj?(obj.material||"solid"):"solid";
 
     document.getElementById("selected-measurement").textContent = obj
-        ?"Object: "+(obj.width/SCALE).toFixed(1)+" × "+(obj.height/SCALE).toFixed(1)+" ft"
+        ?"Object: "+formatRoomSize(obj.width/SCALE,obj.height/SCALE)
         :"No object selected";
 }
+
 
 function renameSelected() {
     var obj = findSelectedObject();
@@ -947,11 +1064,11 @@ function updateRoomSettings() {
     setHeading(room.name+" Designer");
     canvas.style.width = width*SCALE+"px";
     canvas.style.height = height*SCALE+"px";
-    document.getElementById("measurement-label").textContent = "Room: "+width+" × "+height+" ft";
-
+    document.getElementById("measurement-label").textContent = "Room: "+formatRoomSize(width,height);
     objects.forEach(clampObjectToCanvas);
     renderObjects();
     updateSelectedPanel();
+    renderRoomSuggestions();
     showMessage("Room settings updated.");
 }
 
@@ -1043,9 +1160,7 @@ function restoreState(state) {
     canvas.style.height = room.height*SCALE+"px";
     canvas.style.borderColor = room.wallColour;
     canvas.style.backgroundColor = room.floorColour;
-
-    document.getElementById("measurement-label").textContent = "Room: "+room.width+" × "+room.height+" ft";
-
+    document.getElementById("measurement-label").textContent = "Room: "+formatRoomSize(width,height);
     renderObjects();
     updateSelectedPanel();
 }
@@ -1449,6 +1564,446 @@ function restoreAutoSaveDraft() {
     );
 }
 
+/* ROOM DESIGN SUGGESTIONS */
+
+function getRoomPurpose(name) {
+    var value = name.toLowerCase();
+
+    if(/living|lounge|family/.test(value)) return "living";
+    if(/bedroom|master bed|guest room/.test(value)) return "bedroom";
+    if(/kitchen/.test(value)) return "kitchen";
+    if(/dining/.test(value)) return "dining";
+    if(/bath|toilet|washroom/.test(value)) return "bathroom";
+    if(/office|study|work/.test(value)) return "office";
+    if(/balcony|terrace|verandah/.test(value)) return "balcony";
+    if(/utility|laundry/.test(value)) return "utility";
+
+    return "general";
+}
+
+function getRoomSuggestions(purpose,width,height) {
+    var small = width < 10 || height < 10;
+    var medium = width < 14 || height < 12;
+
+    var designs = {
+        living:[
+            {
+                name:"Modern Comfort",
+                description:"A fully furnished living room with comfortable seating, entertainment and decorative furniture.",
+                items:[
+                    ["sofa",.5,.25],["armchair",.18,.48],["armchair",.82,.48],
+                    ["tvconsole",.5,.08],["tv",.5,.08],["table",.5,.52],
+                    ["endtable",.16,.25],["endtable",.84,.25],["rug",.5,.55],
+                    ["bookshelf",.86,.78],["floorlamp",.12,.78],["plant",.88,.18]
+                ]
+            },
+            {
+                name:"Open & Spacious",
+                description:"A spacious living room with essential furniture, additional seating and storage.",
+                items:[
+                    ["loveseat",.5,.24],["armchair",.18,.48],["tv",.5,.08],
+                    ["tvconsole",.5,.08],["table",.5,.52],["endtable",.18,.25],
+                    ["rug",.5,.55],["bookshelf",.84,.75],["floorlamp",.15,.80],
+                    ["plant",.85,.18]
+                ]
+            },
+            {
+                name:"Family Lounge",
+                description:"A complete family lounge with multiple seating options and shared entertainment space.",
+                items:[
+                    ["sectional",.5,.25],["armchair",.16,.62],["armchair",.84,.62],
+                    ["tvconsole",.5,.08],["tv",.5,.08],["table",.5,.55],
+                    ["endtable",.15,.28],["endtable",.85,.28],["rug",.5,.56],
+                    ["bookshelf",.85,.82],["floorlamp",.12,.82],["plant",.88,.16]
+                ]
+            }
+        ],
+
+        bedroom:[
+            {
+                name:"Modern Bedroom",
+                description:"A complete bedroom with sleeping, storage, dressing and decorative furniture.",
+                items:[
+                    ["doublebed",.5,.48],["bedside",.16,.42],["bedside",.84,.42],
+                    ["wardrobe",.5,.12],["dresser",.82,.80],["mirror",.17,.80],
+                    ["desk",.18,.15],["officechair",.18,.32],["lamp",.84,.15],
+                    ["rug",.5,.75],["laundrybasket",.85,.85]
+                ]
+            },
+            {
+                name:"Minimal Bedroom",
+                description:"A practical bedroom with essential sleeping, study and storage furniture.",
+                items:[
+                    ["singlebed",.35,.48],["bedside",.65,.48],["wardrobe",.80,.15],
+                    ["desk",.25,.15],["officechair",.25,.32],["bookshelf",.80,.78],
+                    ["lamp",.65,.15],["laundrybasket",.18,.82]
+                ]
+            },
+            {
+                name:"Comfort Bedroom",
+                description:"A spacious bedroom with a large bed, dressing area and additional storage.",
+                items:[
+                    ["kingbed",.5,.46],["bedside",.15,.40],["bedside",.85,.40],
+                    ["wardrobe",.5,.12],["dresser",.82,.78],["mirror",.17,.78],
+                    ["desk",.18,.15],["officechair",.18,.30],["bookshelf",.82,.15],
+                    ["rug",.5,.75],["lamp",.15,.18],["laundrybasket",.85,.88]
+                ]
+            }
+        ],
+
+        kitchen:[
+            {
+                name:"Functional Kitchen",
+                description:"A complete kitchen with cooking, washing, refrigeration and storage furniture.",
+                items:[
+                    ["basecabinet",.18,.15],["basecabinet",.50,.15],
+                    ["sink",.50,.15],["stove",.82,.15],["fridge",.18,.78],
+                    ["wallcabinet",.50,.78],["cabinet",.82,.78],
+                    ["microwave",.50,.90],["dishwasher",.82,.45],
+                    ["countertop",.18,.45],["pantry",.82,.15]
+                ]
+            },
+            {
+                name:"Open Kitchen",
+                description:"An open kitchen with an island, appliances and additional preparation space.",
+                items:[
+                    ["basecabinet",.18,.15],["sink",.50,.15],["stove",.82,.15],
+                    ["fridge",.18,.80],["wallcabinet",.50,.80],
+                    ["microwave",.82,.80],["dishwasher",.18,.45],
+                    ["island",.60,.55],["stool",.84,.55],
+                    ["pantry",.82,.25],["countertop",.18,.65]
+                ]
+            },
+            {
+                name:"Compact Kitchen",
+                description:"A compact but well-equipped kitchen with essential appliances and storage.",
+                items:[
+                    ["basecabinet",.25,.15],["sink",.70,.15],["stove",.25,.75],
+                    ["fridge",.70,.75],["wallcabinet",.50,.15],
+                    ["microwave",.50,.75],["dishwasher",.25,.45],
+                    ["countertop",.70,.45],["cabinet",.50,.90]
+                ]
+            }
+        ],
+
+        dining:[
+            {
+                name:"Classic Dining",
+                description:"A furnished dining room with a central table, seating and storage.",
+                items:[
+                    ["dining",.5,.48],["chair",.5,.15],["chair",.5,.81],
+                    ["chair",.17,.48],["chair",.83,.48],
+                    ["sideboard",.82,.14],["bench",.5,.90],
+                    ["plant",.15,.15],["lamp",.18,.82]
+                ]
+            },
+            {
+                name:"Open Dining",
+                description:"An open dining arrangement with seating, storage and decorative elements.",
+                items:[
+                    ["dining",.5,.48],["chair",.5,.15],["chair",.5,.81],
+                    ["chair",.17,.48],["chair",.83,.48],
+                    ["sideboard",.82,.15],["plant",.18,.15],
+                    ["lamp",.82,.82]
+                ]
+            },
+            {
+                name:"Family Dining",
+                description:"A family dining room with additional seating and organised storage.",
+                items:[
+                    ["dining",.5,.45],["chair",.5,.12],["chair",.5,.80],
+                    ["chair",.15,.45],["chair",.85,.45],
+                    ["bench",.5,.90],["sideboard",.82,.15],
+                    ["cabinet",.18,.15],["plant",.82,.82]
+                ]
+            }
+        ],
+
+        bathroom:[
+            {
+                name:"Essential Bathroom",
+                description:"A furnished bathroom with essential fixtures and storage.",
+                items:[
+                    ["toilet",.20,.25],["washbasin",.75,.22],["shower",.73,.75],
+                    ["bathroomcabinet",.20,.75],["towelrack",.50,.15],
+                    ["mirror",.75,.45]
+                ]
+            },
+            {
+                name:"Modern Bathroom",
+                description:"A modern bathroom with separate fixtures and additional storage.",
+                items:[
+                    ["toilet",.18,.22],["washbasin",.75,.22],["shower",.75,.75],
+                    ["bathroomcabinet",.18,.75],["bathtub",.48,.75],
+                    ["towelrack",.50,.15],["mirror",.75,.45]
+                ]
+            },
+            {
+                name:"Relaxing Bathroom",
+                description:"A spacious bathroom with a bathtub, shower and storage furniture.",
+                items:[
+                    ["toilet",.18,.22],["washbasin",.82,.22],["bathtub",.5,.72],
+                    ["shower",.82,.72],["bathroomcabinet",.18,.75],
+                    ["towelrack",.50,.15],["mirror",.82,.45]
+                ]
+            }
+        ],
+
+        office:[
+            {
+                name:"Focused Workspace",
+                description:"A complete study area with computer, seating, lighting and storage.",
+                items:[
+                    ["desk",.5,.25],["officechair",.5,.48],["computer",.5,.25],
+                    ["bookshelf",.17,.18],["filingcabinet",.83,.18],
+                    ["lamp",.17,.78],["plant",.83,.78]
+                ]
+            },
+            {
+                name:"Minimal Study",
+                description:"A simple workspace with essential furniture and organised storage.",
+                items:[
+                    ["desk",.5,.25],["officechair",.5,.48],
+                    ["computer",.5,.25],["lamp",.82,.20],
+                    ["bookshelf",.18,.75],["filingcabinet",.82,.75]
+                ]
+            },
+            {
+                name:"Organised Office",
+                description:"A fully equipped office with work furniture and multiple storage options.",
+                items:[
+                    ["desk",.5,.25],["officechair",.5,.48],["computer",.5,.25],
+                    ["bookshelf",.17,.18],["bookshelf",.83,.18],
+                    ["filingcabinet",.17,.78],["cabinet",.83,.78],
+                    ["lamp",.50,.75],["plant",.85,.50]
+                ]
+            }
+        ],
+
+        balcony:[
+            {
+                name:"Cosy Balcony",
+                description:"An outdoor seating area with plants, table and decorative furniture.",
+                items:[
+                    ["bistrotable",.5,.45],["outdoorchair",.20,.45],
+                    ["outdoorchair",.80,.45],["planter",.18,.15],
+                    ["plant",.82,.15],["plant",.18,.80],
+                    ["lamp",.82,.80]
+                ]
+            },
+            {
+                name:"Green Balcony",
+                description:"A greenery-focused balcony with multiple plants and comfortable seating.",
+                items:[
+                    ["planter",.5,.15],["planter",.18,.45],
+                    ["plant",.82,.45],["plant",.18,.80],
+                    ["plant",.82,.80],["outdoorchair",.5,.55],
+                    ["bistrotable",.5,.85]
+                ]
+            },
+            {
+                name:"Relaxing Balcony",
+                description:"A comfortable balcony with seating, greenery and a small table.",
+                items:[
+                    ["bench",.5,.25],["bistrotable",.5,.60],
+                    ["outdoorchair",.18,.60],["planter",.18,.15],
+                    ["plant",.82,.15],["plant",.82,.80],
+                    ["outdoorchair",.5,.85]
+                ]
+            }
+        ],
+
+        utility:[
+            {
+                name:"Laundry Essentials",
+                description:"A complete laundry area with washing equipment and storage.",
+                items:[
+                    ["washingmachine",.20,.25],["dryer",.50,.25],
+                    ["storagecabinet",.80,.25],["laundrybasket",.20,.75],
+                    ["cabinet",.80,.75],["shoerack",.50,.75]
+                ]
+            },
+            {
+                name:"Laundry & Storage",
+                description:"A utility room with washing equipment and organised storage.",
+                items:[
+                    ["washingmachine",.20,.25],["dryer",.50,.25],
+                    ["storagecabinet",.80,.25],["laundrybasket",.20,.75],
+                    ["cabinet",.50,.75],["shoerack",.80,.75]
+                ]
+            },
+            {
+                name:"Multipurpose Utility",
+                description:"A flexible utility room with laundry, shoe and general storage.",
+                items:[
+                    ["washingmachine",.20,.25],["storagecabinet",.50,.25],
+                    ["shoerack",.80,.25],["laundrybasket",.20,.75],
+                    ["cabinet",.50,.75],["dryer",.80,.75]
+                ]
+            }
+        ],
+
+        general:[
+            {
+                name:"Simple Multipurpose",
+                description:"A flexible room with seating, study furniture and storage.",
+                items:[
+                    ["desk",.5,.25],["officechair",.5,.48],
+                    ["loveseat",.5,.75],["cabinet",.18,.18],
+                    ["bookshelf",.82,.18],["plant",.18,.82]
+                ]
+            },
+            {
+                name:"Open Layout",
+                description:"An open room with seating, tables and decorative furniture.",
+                items:[
+                    ["loveseat",.5,.25],["armchair",.18,.55],
+                    ["table",.5,.55],["endtable",.82,.55],
+                    ["floorlamp",.18,.82],["plant",.82,.18]
+                ]
+            },
+            {
+                name:"Comfort Layout",
+                description:"A comfortable multipurpose room with seating and storage.",
+                items:[
+                    ["sofa",.5,.25],["armchair",.18,.55],
+                    ["table",.5,.55],["bookshelf",.82,.18],
+                    ["cabinet",.18,.82],["plant",.82,.82]
+                ]
+            }
+        ]
+    };
+
+    return (designs[purpose] || designs.general).map(function(option) {
+        var items = option.items.slice();
+
+        if(small) {
+            items = items.filter(function(item) {
+                return !["rug","plant","bookshelf","sideboard","bench","armchair","dresser","mirror","planter","floorlamp","filingcabinet"].includes(item[0]);
+            });
+
+            if(items.length > 6) items = items.slice(0,6);
+        } else if(medium) {
+            items = items.filter(function(item) {
+                return !["sectional","bathtub","island"].includes(item[0]);
+            });
+        }
+
+        return {
+            name:option.name,
+            description:option.description,
+            items:items
+        };
+    });
+}
+
+
+function renderRoomSuggestions() {
+    var room = getActiveRoom();
+    var container = document.getElementById("room-suggestions");
+    var sizeLabel = document.getElementById("suggestion-room-size");
+
+    if(!room||!container) return;
+
+    var purpose = getRoomPurpose(room.name);
+    var suggestions = getRoomSuggestions(purpose,room.width,room.height);
+
+    if(sizeLabel) {
+        sizeLabel.textContent = formatRoomSize(room.width,room.height);
+    }
+
+    container.innerHTML = "";
+
+    suggestions.forEach(function(suggestion,index) {
+        var card = document.createElement("div");
+        card.className = "suggestion-card";
+
+        var heading = document.createElement("h4");
+        heading.textContent = suggestion.name;
+
+        var description = document.createElement("p");
+        description.textContent = suggestion.description;
+
+        var count = document.createElement("p");
+        count.className = "suggestion-item-count";
+        count.textContent = suggestion.items.length+" furniture items";
+
+        var button = document.createElement("button");
+        button.textContent = "Apply Design";
+        button.onclick = function() {
+            applyRoomSuggestion(index);
+        };
+
+        card.append(heading,description,count,button);
+        container.appendChild(card);
+    });
+}
+
+function applyRoomSuggestion(index) {
+    var room = getActiveRoom();
+    if(!room) return;
+
+    var purpose = getRoomPurpose(room.name);
+    var suggestions = getRoomSuggestions(purpose,room.width,room.height);
+    var suggestion = suggestions[index];
+
+    if(!suggestion) return;
+
+    function apply() {
+        saveHistory();
+
+        var newObjects = [];
+        var canvasWidth = room.width*SCALE;
+        var canvasHeight = room.height*SCALE;
+
+        suggestion.items.forEach(function(item) {
+            var tool = item[0];
+            var details = toolDetails[tool];
+
+            if(!details) return;
+
+            var width = details.width;
+            var height = details.height;
+
+            var obj = {
+                id:getNextObjectId(),
+                name:details.name,
+                tool:tool,
+                type:details.type,
+                x:canvasWidth*item[1]-width/2,
+                y:canvasHeight*item[2]-height/2,
+                width:width,
+                height:height,
+                rotation:item[3]||0,
+                colour:details.colour,
+                material:"solid",
+                locked:false
+            };
+
+            clampObjectToCanvas(obj);
+            newObjects.push(obj);
+        });
+
+        objects = newObjects;
+        selectedId = null;
+        syncRoomObjects();
+        renderObjects();
+        updateSelectedPanel();
+        showMessage(suggestion.name+" applied successfully.");
+    }
+
+    if(objects.length) {
+        openCustomDialog(
+            "Apply Room Design?",
+            "This will replace the existing furniture in this room with the "+suggestion.name+" layout.",
+            [],
+            apply,
+            "Apply Design"
+        );
+    } else {
+        apply();
+    }
+}
 
 function exportPNG() {
     if(typeof html2canvas==="undefined") {
@@ -1748,10 +2303,18 @@ showDashboard();
 restoreAutoSaveDraft();
 function toggleSidebar() {
     var sidebar=document.getElementById("sidebar");
+
     if(window.innerWidth<=700) {
         sidebar.classList.toggle("mobile-open");
     } else {
         sidebar.classList.toggle("collapsed");
+    }
+
+    var button=document.getElementById("sidebar-toggle-icon");
+
+    if(button) {
+        button.innerHTML=sidebar.classList.contains("collapsed")?"&#10095;":"&#10094;";
+        button.title=sidebar.classList.contains("collapsed")?"Expand sidebar":"Collapse sidebar";
     }
 }
 
