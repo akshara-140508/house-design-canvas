@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#f2f1ed">
+<meta name="description" content="Design complete houses, plan rooms and arrange furniture with House Design Canvas.">
+<title>House Design Canvas | Design Studio</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <span class="brand-mark">H</span>
+        <div class="brand-name">HOUSE<span>DESIGN STUDIO</span></div>
+        <button class="sidebar-collapse" onclick="toggleSidebar()" title="Collapse sidebar">‹</button>
+    </div>
+
+    <button class="nav-button active" onclick="showDashboard()"><span class="nav-icon">⌂</span><span class="nav-text">Dashboard</span></button>
+    <button class="nav-button" onclick="showProjects()"><span class="nav-icon">▤</span><span class="nav-text">My Projects</span></button>
+
+    <div class="sidebar-project-area">
+        <div class="sidebar-section-heading">
+            <span class="side-label">PROJECTS</span>
+            <button class="sidebar-add" onclick="createNewHouse()" title="New project">+</button>
+        </div>
+        <div id="sidebar-projects" class="sidebar-projects"></div>
+    </div>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span><span class="sidebar-footer-text">2D HOME DESIGN STUDIO</span>
+        <small class="sidebar-footer-text">Plan · Arrange · Create</small>
+    </div>
+</aside>
+
+<main class="main-area">
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="mobile-sidebar-toggle" onclick="toggleSidebar()" title="Toggle sidebar">☰</button>
+        <div><p class="small-heading">DESIGN WORKSPACE</p><h2 id="page-heading">Dashboard</h2></div>
+    </div>
+    <div class="topbar-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle"><span id="theme-icon">☾</span><span id="theme-text">Dark Mode</span></button>
+        <button class="primary-button" onclick="createNewHouse()">+ New Project</button>
+    </div>
+</header>
+
+<section id="dashboard" class="page-section">
+    <div class="hero">
+        <div class="hero-content">
+            <p class="small-heading">YOUR SPACE. YOUR DESIGN.</p>
+            <h1>Thoughtful spaces.<br>Designed by you.</h1>
+            <p>Plan an entire home, arrange furniture and bring your ideas together in one simple 2D workspace.</p>
+            <button class="primary-button" onclick="createNewHouse()">Create a House <span>→</span></button>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-frame">
+                <div class="floor-plan-art">
+                    <div class="plan-room plan-room-one"></div>
+                    <div class="plan-room plan-room-two"></div>
+                    <div class="plan-room plan-room-three"></div>
+                    <div class="plan-room plan-room-four"></div>
+                </div>
+                <span class="visual-caption">SPACE PLANNING / 2D</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card"><span class="stat-icon">▤</span><div><span>Total Projects</span><strong id="project-count">0</strong></div></div>
+        <div class="stat-card"><span class="stat-icon">▦</span><div><span>Total Rooms</span><strong id="room-count">0</strong></div></div>
+        <div class="stat-card"><span class="stat-icon">✓</span><div><span>Objects Placed</span><strong id="object-count">0</strong></div></div>
+    </div>
+
+    <div class="section-title-row">
+        <div><p class="small-heading">YOUR WORK</p><h3 class="section-heading">Recent projects</h3></div>
+        <button class="text-button" onclick="showProjects()">View all →</button>
+    </div>
+    <div id="recent-designs" class="saved-grid"></div>
+</section>
+
+<section id="house-planner" class="page-section hidden">
+    <div class="page-intro">
+        <p class="small-heading">COMPLETE HOME DESIGN</p>
+        <h2 id="house-title">My House</h2>
+        <p class="muted">Select any room from the floor plan or the project sidebar to design its interior.</p>
+    </div>
+    <div class="house-toolbar">
+        <button class="primary-button" onclick="addHouseRoom()">+ Add Room</button>
+        <button class="light-button" onclick="renameHouse()">Rename Project</button>
+        <button class="light-button" onclick="saveDesign()">Save Project</button>
+    </div>
+    <div class="plan-heading">
+        <div><h3>Complete House Floor Plan</h3><p class="muted">Select a room to open its interior designer.</p></div>
+        <span class="scale-note">Scale: 1 ft = 12 px in preview</span>
+    </div>
+    <div class="house-plan-scroll"><div id="house-plan" class="house-plan"></div></div>
+    <div class="section-title-row">
+        <div><p class="small-heading">PROJECT OVERVIEW</p><h3 class="section-heading">House Details</h3></div>
+        <span id="house-room-total" class="muted">0 rooms</span>
+    </div>
+    <div id="house-room-list" class="room-list"></div>
+</section>
+
+<section id="workspace" class="page-section hidden">
+    <div class="workspace-heading">
+        <div class="workspace-title-area">
+            <p class="small-heading">ROOM DESIGNER / 2D FLOOR PLAN</p>
+            <div class="room-title-actions">
+                <h2 id="selected-room-title">Living Room</h2>
+                <button class="room-title-icon" onclick="renameActiveRoom()" title="Rename room">✎</button>
+                <button class="room-title-icon delete-room-icon" onclick="deleteActiveRoom()" title="Delete room">⌫</button>
+            </div>
+            <button class="overview-link" onclick="showHousePlanner()">← Full House Overview</button>
+        </div>
+        <div class="heading-actions">
+            <button class="light-button" onclick="addHouseRoom()">+ Add Room</button>
+            <button class="primary-button" onclick="saveDesign()">Save Project</button>
+        </div>
+    </div>
+
+    <div class="editor-toolbar">
+        <div class="toolbar-group">
+            <button onclick="undoAction()">↶ Undo</button>
+            <button onclick="redoAction()">↷ Redo</button>
+        </div>
+        <span class="toolbar-divider"></span>
+        <div class="toolbar-group">
+            <button onclick="duplicateSelected()">Duplicate</button>
+            <button onclick="bringToFront()">Bring to Front</button>
+            <button onclick="sendToBack()">Send to Back</button>
+            <button onclick="toggleLock()">Lock / Unlock</button>
+            <button onclick="clearCanvas()">Clear Room</button>
+            <button onclick="toggleGrid()" id="grid-toggle" aria-pressed="true">Grid</button>
+            <button onclick="toggleSnap()" id="snap-toggle" aria-pressed="true">Snap: On</button>
+        </div>
+        <span class="toolbar-divider"></span>
+        <div class="toolbar-group">
+            <button onclick="zoomCanvas(-0.1)">−</button>
+            <button onclick="resetCanvasZoom()">Fit</button>
+            <button onclick="zoomCanvas(0.1)">+</button>
+            <button onclick="exportPNG()">PNG</button>
+            <button onclick="exportPDF()">PDF</button>
+            <button onclick="printDesign()">Print</button>
+        </div>
+    </div>
+
+    <div class="editor-layout">
+        <aside class="tool-panel">
+            <h3>Design Library</h3>
+            <input type="search" id="library-search" placeholder="Search furniture..." oninput="filterLibrary(this.value)">
+            <div id="tool-library"></div>
+        </aside>
+
+        <div class="canvas-area">
+            <div class="canvas-top">
+                <span id="active-tool-label">Select a tool to begin</span>
+                <span id="measurement-label">Room: 20 × 15 ft</span>
+            </div>
+            <div class="canvas-scroll">
+                <div id="design-canvas" class="design-canvas" tabindex="0" role="application" aria-label="Room design canvas">
+                    <div class="canvas-note">Select an item from the design library to add it here.</div>
+                </div>
+            </div>
+            <div class="canvas-bottom">
+                <span id="object-total">0 objects</span>
+                <span id="selected-measurement">No object selected</span>
+                <span>TOP VIEW / 2D</span>
+            </div>
+        </div>
+
+        <aside class="settings-panel">
+            <div class="layers-panel">
+                <div class="layers-heading"><h3>Layers</h3><span id="layer-count">0 objects</span></div>
+                <div id="layers-list"><p class="layers-empty">No objects added yet.</p></div>
+            </div>
+            <h3>Properties</h3>
+            <p class="panel-label">ROOM SETTINGS</p>
+            <label for="room-name">Room Name</label>
+            <input id="room-name" type="text">
+            <label for="room-width">Width (ft)</label>
+            <input id="room-width" type="number" min="5" max="60" step="0.5">
+            <label for="room-length">Length (ft)</label>
+            <input id="room-length" type="number" min="5" max="60" step="0.5">
+            <button class="light-button full-button" onclick="updateRoomSettings()">Apply Room Settings</button>
+            <label for="wall-colour">Wall Colour</label>
+            <input id="wall-colour" type="color" onchange="changeWallColour(this.value)">
+            <label for="floor-colour">Floor Colour</label>
+            <input id="floor-colour" type="color" onchange="changeFloorColour(this.value)">
+            <p class="panel-label">OBJECT SETTINGS</p>
+            <label for="object-name">Object Name</label>
+            <input id="object-name" type="text" placeholder="Select an object">
+            <button class="light-button full-button" onclick="renameSelected()">Rename Object</button>
+            <label for="object-colour">Object Colour</label>
+            <input id="object-colour" type="color" onchange="changeObjectColour(this.value)">
+            <label for="object-width">Width (ft)</label>
+            <input id="object-width" type="number" min="0.2" max="15" step="0.1">
+            <label for="object-height">Length (ft)</label>
+            <input id="object-height" type="number" min="0.2" max="15" step="0.1">
+            <button class="light-button full-button" onclick="resizeSelected()">Apply Object Size</button>
+            <label for="object-rotation">Rotation: <span id="rotation-value">0</span>°</label>
+            <input id="object-rotation" type="range" min="0" max="359" value="0" oninput="previewRotation(this.value)" onchange="applyRotation(this.value)">
+            <label for="object-material">Material</label>
+            <select id="object-material" onchange="changeObjectMaterial(this.value)">
+                <option value="solid">Solid</option><option value="wood">Wood</option><option value="fabric">Fabric</option><option value="marble">Marble</option><option value="metal">Metal</option>
+            </select>
+            <div class="object-actions"><button onclick="rotateSelected()">Rotate 90°</button><button onclick="removeSelected()">Delete</button></div>
+            <p class="editor-help">Measurements use 45 pixels per foot. Select furniture to edit its dimensions.</p>
+        </aside>
+    </div>
+</section>
+
+<section id="projects" class="page-section hidden">
+    <div class="page-intro">
+        <p class="small-heading">YOUR DESIGN COLLECTION</p>
+        <h2>My Projects</h2>
+        <p class="muted">Open a project to see its complete house plan and edit individual rooms.</p>
+    </div>
+    <div class="project-controls">
+        <input type="search" id="project-search" placeholder="Search projects..." oninput="updateProjects()">
+        <select id="project-sort" onchange="updateProjects()">
+            <option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option>
+        </select>
+    </div>
+    <div id="all-projects" class="saved-grid"></div>
+</section>
+</main>
+</div>
+
+<div class="modal-overlay" id="name-modal">
+    <div class="name-modal">
+        <div class="modal-icon">⌂</div>
+        <h2 id="modal-title">Name Your House</h2>
+        <p id="modal-description">Give your house a name to get started.</p>
+        <label for="house-name-input">Name</label>
+        <input type="text" id="house-name-input" maxlength="80" placeholder="Enter a name">
+        <p id="modal-error" class="modal-error"></p>
+        <div class="modal-actions">
+            <button class="light-button" onclick="closeNameModal()">Cancel</button>
+            <button class="primary-button" onclick="submitNameModal()">Continue</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="room-modal">
+    <div class="name-modal">
+        <div class="modal-icon">▦</div>
+        <h2 id="room-modal-title">Add Room</h2>
+        <p id="room-modal-description">Enter the room details.</p>
+        <label for="new-room-name">Room Name</label>
+        <input id="new-room-name" type="text" maxlength="50" placeholder="Example: Bedroom">
+        <label for="new-room-width">Width (ft)</label>
+        <input id="new-room-width" type="number" min="5" max="60" step="0.5" value="12">
+        <label for="new-room-height">Length (ft)</label>
+        <input id="new-room-height" type="number" min="5" max="60" step="0.5" value="12">
+        <p id="room-modal-error" class="modal-error"></p>
+        <div class="modal-actions">
+            <button class="light-button" onclick="closeRoomModal()">Cancel</button>
+            <button class="primary-button" onclick="submitRoomModal()">Add Room</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js" defer></script>
+</body>
+</html>
